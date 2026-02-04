@@ -1,0 +1,17 @@
+# Composer
+/vendor/
+composer.lock
+
+# アップロードされた画像
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# 環境依存ファイル
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

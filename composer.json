@@ -1,0 +1,14 @@
+{
+    "name": "bentou/order-system",
+    "description": "お弁当注文システム - PHP版",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "tecnickcom/tcpdf": "^6.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

@@ -1,0 +1,31 @@
+# お弁当注文システム - Apache設定
+
+# 文字エンコーディング
+AddDefaultCharset UTF-8
+
+# PHPの設定
+<IfModule mod_php.c>
+    php_value upload_max_filesize 5M
+    php_value post_max_size 6M
+    php_value max_execution_time 60
+</IfModule>
+
+# ディレクトリ一覧の無効化
+Options -Indexes
+
+# URL書き換え
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /api/* へのリクエストをapi/index.phpにルーティング
+    RewriteCond %{REQUEST_URI} ^/api/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+    # ルートへのアクセスをpublic/index.htmlへ
+    RewriteRule ^$ public/index.html [L]
+</IfModule>
+
+# エラードキュメント
+ErrorDocument 404 /public/index.html
+ErrorDocument 500 /public/index.html
